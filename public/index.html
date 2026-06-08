@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoraBot Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>🌤️ SoraBot</h2>
+                <p>Dashboard</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="dashboard">
+                    <span class="icon">📊</span>
+                    <span>ダッシュボード</span>
+                </li>
+                <li class="nav-item" data-section="auto-reply">
+                    <span class="icon">🤖</span>
+                    <span>自動返信</span>
+                </li>
+                <li class="nav-item" data-section="welcome">
+                    <span class="icon">👋</span>
+                    <span>ウェルカム設定</span>
+                </li>
+                <li class="nav-item" data-section="auth">
+                    <span class="icon">🔐</span>
+                    <span>認証・ログ設定</span>
+                </li>
+                <li class="nav-item" data-section="ticket">
+                    <span class="icon">🎫</span>
+                    <span>チケット設定</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h1>ダッシュボード</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>サーバー数</h3>
+                        <p class="stat-value" id="server-count">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>ユーザー数</h3>
+                        <p class="stat-value" id="user-count">-</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>メッセージ数</h3>
+                        <p class="stat-value" id="message-count">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Auto Reply Section -->
+            <section id="auto-reply" class="section">
+                <h1>自動返信設定</h1>
+                <div class="form-container">
+                    <div class="auto-responses-list" id="auto-responses-list">
+                        <!-- Auto responses will be loaded here -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="addAutoResponse()">+ 返信ルールを追加</button>
+                    <button class="btn btn-primary" onclick="saveSettings()">設定を保存</button>
+                </div>
+            </section>
+
+            <!-- Welcome Section -->
+            <section id="welcome" class="section">
+                <h1>ウェルカム設定</h1>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="welcome-enabled">
+                            ウェルカムメッセージを有効にする
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="welcome-channel">ウェルカムチャンネルID</label>
+                        <input type="text" id="welcome-channel" placeholder="チャンネルIDを入力">
+                    </div>
+                    <div class="form-group">
+                        <label for="welcome-message">ウェルカムメッセージ</label>
+                        <textarea id="welcome-message" rows="4" placeholder="{user} さん、ようこそ！"></textarea>
+                        <small>使用可能な変数: {user}, {server}</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="welcome-background">背景画像URL</label>
+                        <input type="text" id="welcome-background" placeholder="https://example.com/background.jpg">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">設定を保存</button>
+                </div>
+            </section>
+
+            <!-- Auth Section -->
+            <section id="auth" class="section">
+                <h1>認証・ログ設定</h1>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="verify-role">認証ロールID</label>
+                        <input type="text" id="verify-role" placeholder="ロールIDを入力">
+                    </div>
+                    <div class="form-group">
+                        <label for="log-channel">ログチャンネルID</label>
+                        <input type="text" id="log-channel" placeholder="チャンネルIDを入力">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">設定を保存</button>
+                </div>
+            </section>
+
+            <!-- Ticket Section -->
+            <section id="ticket" class="section">
+                <h1>チケット設定</h1>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="ticket-category">チケットカテゴリID</label>
+                        <input type="text" id="ticket-category" placeholder="カテゴリIDを入力">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">設定を保存</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Guild Selector Modal -->
+    <div id="guild-modal" class="modal">
+        <div class="modal-content">
+            <h2>サーバーを選択</h2>
+            <div id="guild-list" class="guild-list">
+                <!-- Guilds will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
